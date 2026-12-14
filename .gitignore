@@ -1,0 +1,19 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+hs_err_pid*
+*.hprof
+*.jfr
+*.log
+
+# Node / React Frontend
+node_modules/
+frontend/dist/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

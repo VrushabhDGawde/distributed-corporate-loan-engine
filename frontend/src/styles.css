@@ -1,0 +1,304 @@
+/* Dark Earthy Sage & Obsidian — Material 3 Expressive Tokens */
+:root {
+  --md-primary: #6ec4a7;
+  --md-primary-hover: #56b394;
+  --md-primary-container: #1f3b32;
+  --md-on-primary-container: #b9f0dc;
+  --md-surface: #181d1b;
+  --md-surface-bg: #101412;
+  --md-surface-container: #141917;
+  --md-surface-variant: #202724;
+  --md-on-surface: #e6ece9;
+  --md-on-surface-variant: #9aa7a1;
+  --md-outline-variant: #28312d;
+}
+
+body {
+  background-color: var(--md-surface-bg);
+  color: var(--md-on-surface);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .fw-bold, .card-header {
+  font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--md-on-surface);
+}
+
+/* Override Bootstrap light utilities for uniform dark mode */
+.text-dark {
+  color: var(--md-on-surface) !important;
+}
+
+.text-muted {
+  color: var(--md-on-surface-variant) !important;
+}
+
+.bg-light {
+  background-color: var(--md-surface-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+.border {
+  border-color: var(--md-outline-variant) !important;
+}
+
+/* Auth Screen */
+.auth-wrapper {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1c352d 0%, #101412 55%, #0a0d0c 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* M3 Tonal Navigation Drawer */
+.sidebar {
+  width: 268px;
+  min-height: 100vh;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  border-right: 1px solid var(--md-outline-variant);
+  flex-shrink: 0;
+}
+
+.sidebar-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7973;
+  padding: 16px 16px 6px;
+  text-transform: uppercase;
+}
+
+.sidebar .nav-btn {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 0.91rem;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.sidebar .nav-btn:hover {
+  background: rgba(110, 196, 167, 0.09);
+  color: var(--md-on-surface);
+}
+
+.sidebar .nav-btn.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-weight: 700;
+}
+
+.sidebar .bg-primary {
+  background-color: var(--md-primary) !important;
+  color: #0b1b15 !important;
+}
+
+.sidebar .btn-outline-light {
+  color: var(--md-on-surface);
+  border-color: var(--md-outline-variant);
+  border-radius: 999px;
+  background: var(--md-surface-variant);
+}
+
+.sidebar .btn-outline-light:hover {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: transparent;
+}
+
+/* Top App Bar */
+.topbar {
+  background: var(--md-surface-container);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+/* M3 Expressive Dark Cards */
+.card-clean {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-clean:hover {
+  border-color: #35443e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.card-clean .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--md-outline-variant);
+  padding: 16px 22px;
+  font-size: 0.96rem;
+  border-radius: 22px 22px 0 0;
+}
+
+.card-clean .card-body {
+  padding: 20px 22px;
+}
+
+/* Filled Dark Inputs */
+.form-control,
+.form-select {
+  background-color: var(--md-surface-variant);
+  color: var(--md-on-surface);
+  border: 1px solid #303b36;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+
+.form-control::placeholder {
+  color: #6b7973;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #252e2a;
+  color: var(--md-on-surface);
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px rgba(110, 196, 167, 0.18);
+}
+
+/* Pill Buttons */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--md-primary);
+  border-color: var(--md-primary);
+  color: #091d16;
+}
+
+.btn-primary:hover {
+  background-color: var(--md-primary-hover);
+  border-color: var(--md-primary-hover);
+  color: #091d16;
+}
+
+.btn-outline-secondary,
+.btn-outline-dark {
+  color: var(--md-on-surface);
+  border-color: #36433d;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-dark:hover {
+  background-color: var(--md-surface-variant);
+  color: var(--md-on-surface);
+  border-color: var(--md-primary);
+}
+
+.text-primary {
+  color: var(--md-primary) !important;
+}
+
+.progress {
+  background-color: var(--md-surface-variant);
+}
+
+.progress-bar {
+  background-color: var(--md-primary);
+}
+
+/* Dark Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--md-on-surface);
+  --bs-table-hover-bg: rgba(110, 196, 167, 0.06);
+  --bs-table-hover-color: var(--md-on-surface);
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  background-color: var(--md-surface-variant) !important;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-on-surface-variant);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+.table > :not(caption) > * > * {
+  padding: 14px 20px;
+  vertical-align: middle;
+  border-bottom-color: var(--md-outline-variant);
+}
+
+/* Segmented Pill Tabs */
+.lab-subnav {
+  background: var(--md-surface-container);
+  border: 1px solid var(--md-outline-variant);
+  padding: 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.lab-subnav .nav-link {
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+}
+
+.lab-subnav .nav-link:hover {
+  color: var(--md-on-surface);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lab-subnav .nav-link.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-weight: 700;
+}
+
+/* Chips & Alerts */
+.badge {
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+}
+
+.alert {
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 18px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+pre {
+  color: #b9f0dc;
+}
