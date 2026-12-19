@@ -42,6 +42,21 @@ export default function DisbursementPanel({ onNotify }) {
     }
   };
 
+  const burst = async () => {
+    if (!corpId) return;
+    try {
+      await apiRequest(
+        `${SERVICE_URLS.disbursement}/api/disbursements/burst?corpId=${corpId}&amount=${amountCr}&count=10`,
+        { method: 'POST' }
+      );
+      onNotify('success', `Fired 10 concurrent drawdowns for ${corpId} (Rate Limiter allows 3/10s).`);
+      loadData();
+    } catch (err) {
+      onNotify('danger', `Burst failed: ${err.message}`);
+      loadData();
+    }
+  };
+
   return (
     <div className="row g-4">
       <div className="col-md-4">
@@ -86,6 +101,11 @@ export default function DisbursementPanel({ onNotify }) {
                 Disburse Loan
               </button>
             </form>
+            <hr />
+            <div className="small text-muted mb-2">Spam / Rate Limiter Test (Max 3 per 10s)</div>
+            <button type="button" className="btn btn-outline-danger btn-sm w-100" onClick={burst}>
+              Burst 10x{amountCr} Cr ({corpId || 'CORP-001'})
+            </button>
           </div>
         </div>
       </div>

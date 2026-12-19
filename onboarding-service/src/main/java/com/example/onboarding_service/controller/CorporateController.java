@@ -1,11 +1,14 @@
 package com.example.onboarding_service.controller;
 
 import com.example.onboarding_service.entity.CorporateBorrower;
+import com.example.onboarding_service.entity.OutboxEvent;
 import com.example.onboarding_service.repository.CorporateBorrowerRepository;
+import com.example.onboarding_service.repository.OutboxEventRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
 
@@ -19,12 +22,14 @@ public class CorporateController {
     private final CorporateBorrowerRepository repository;
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final ObjectMapper objectMapper;
+    private final OutboxEventRepository outboxRepository;
 
-    public CorporateController(CorporateBorrowerRepository repository, KafkaTemplate<String, String> kafkaTemplate, ObjectMapper objectMapper) {
+    public CorporateController(CorporateBorrowerRepository repository, KafkaTemplate<String, String> kafkaTemplate, ObjectMapper objectMapper, OutboxEventRepository outboxRepository) {
 
         this.repository = repository;
         this.kafkaTemplate = kafkaTemplate;
         this.objectMapper = objectMapper;
+        this.outboxRepository = outboxRepository;
     }
 
     public record CreateCorporateRequest(String corpId, String companyName, String email, long sanctionedLimitCr) {
@@ -35,6 +40,7 @@ public class CorporateController {
         return repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
+    @Transactional
     @PostMapping
     public ResponseEntity<?> create(@RequestBody CreateCorporateRequest req) {
         String normalizedId = req.corpId().trim().toUpperCase();
@@ -48,22 +54,13 @@ public class CorporateController {
 
         // Publish Kafka Event with key = corpId (guarantees same partition & ordering!)
         String payload = objectMapper.writeValueAsString(Map.of(
+                "eventId", java.util.UUID.randomUUID().toString(),
                 "corpId", saved.getCorpId(),
                 "companyName", saved.getCompanyName(),
                 "sanctionedLimitCr", saved.getSanctionedLimitCr()
         ));
-
-        kafkaTemplate.send("corporate-onboarded", saved.getCorpId(), payload)
-                .whenComplete((result, ex) -> {
-                    if (ex == null) {
-                        var meta = result.getRecordMetadata();
-                        System.out.printf("[KAFKA PRODUCER] Sent %s -> partition=%d, offset=%d%n",
-                                saved.getCorpId(), meta.partition(), meta.offset());
-                    } else {
-                        System.err.println("[KAFKA PRODUCER ERROR] " + ex.getMessage());
-                    }
-                });
-
+        // Atomic DB write: saved in the SAME @Transactional as corporate_borrowers!
+        outboxRepository.save(new OutboxEvent(saved.getCorpId(), "corporate-onboarded", payload));
         return ResponseEntity.ok(saved);
     }
 

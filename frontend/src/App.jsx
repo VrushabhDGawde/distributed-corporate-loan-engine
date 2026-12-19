@@ -5,22 +5,13 @@ import OnboardingPanel from './components/OnboardingPanel';
 import LimitPanel from './components/LimitPanel';
 import DisbursementPanel from './components/DisbursementPanel';
 import PaymentPanel from './components/PaymentPanel';
-import RedisLabPanel from './components/RedisLabPanel';
-import KafkaLabPanel from './components/KafkaLabPanel';
 
-const BANKING_TABS = [
+const TABS = [
   { id: 'onboarding', label: 'Onboarding', port: '8081', icon: 'bi-building-add' },
   { id: 'limit', label: 'Credit Limits', port: '8082', icon: 'bi-speedometer2' },
   { id: 'disbursement', label: 'Disbursement', port: '8083', icon: 'bi-cash-stack' },
   { id: 'payment', label: 'RTGS Ledger', port: '8084', icon: 'bi-arrow-left-right' }
 ];
-
-const LAB_TABS = [
-  { id: 'redis-lab', label: 'Redis Lab', port: '6379', icon: 'bi-lightning-charge' },
-  { id: 'kafka-lab', label: 'Kafka Lab', port: '9092', icon: 'bi-diagram-3' }
-];
-
-const ALL_TABS = [...BANKING_TABS, ...LAB_TABS];
 
 export default function App() {
   const [auth, setAuth] = useState(() => getStoredAuth());
@@ -45,56 +36,49 @@ export default function App() {
     return <AuthPage onLoginSuccess={handleLoginSuccess} />;
   }
 
-  const currentTab = ALL_TABS.find((t) => t.id === activeTab);
-
-  const renderNavBtn = (t) => (
-    <button
-      key={t.id}
-      type="button"
-      className={`nav-btn d-flex align-items-center justify-content-between ${activeTab === t.id ? 'active' : ''}`}
-      onClick={() => { setAlert(null); setActiveTab(t.id); }}
-    >
-      <span>
-        <i className={`bi ${t.icon} me-2`}></i>
-        {t.label}
-      </span>
-      <span
-        className={`badge ${activeTab === t.id ? 'bg-primary text-white' : 'bg-light text-secondary border'}`}
-        style={{ fontSize: '0.68rem' }}
-      >
-        {t.port}
-      </span>
-    </button>
-  );
+  const currentTab = TABS.find((t) => t.id === activeTab);
 
   return (
     <div className="d-flex">
       <aside className="sidebar d-flex flex-column p-3">
         <div className="d-flex align-items-center gap-2 px-2 py-3 mb-2 border-bottom border-secondary border-opacity-25">
-          <div className="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style={{ width: 38, height: 38 }}>
+          <div className="bg-primary rounded-3 d-flex align-items-center justify-content-center" style={{ width: 38, height: 38 }}>
             <i className="bi bi-bank2 fs-5"></i>
           </div>
           <div>
-            <div className="fw-bold text-white lh-1">CorpLoan</div>
-            <small className="text-secondary" style={{ fontSize: '0.73rem' }}>Corporate Banking</small>
+            <div className="fw-bold lh-1">CorpLoan</div>
+            <small className="text-muted" style={{ fontSize: '0.73rem' }}>Corporate Banking</small>
           </div>
         </div>
 
         <div className="flex-grow-1">
-          <div className="sidebar-section-label">Banking Portal</div>
-          <div className="d-flex flex-column gap-1 mb-3">
-            {BANKING_TABS.map(renderNavBtn)}
-          </div>
-
-          <div className="sidebar-section-label">Systems Labs</div>
+          <div className="sidebar-section-label">Microservices</div>
           <div className="d-flex flex-column gap-1">
-            {LAB_TABS.map(renderNavBtn)}
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`nav-btn d-flex align-items-center justify-content-between ${activeTab === t.id ? 'active' : ''}`}
+                onClick={() => { setAlert(null); setActiveTab(t.id); }}
+              >
+                <span>
+                  <i className={`bi ${t.icon} me-2`}></i>
+                  {t.label}
+                </span>
+                <span
+                  className={`badge ${activeTab === t.id ? 'bg-primary text-dark' : 'bg-light text-muted border'}`}
+                  style={{ fontSize: '0.68rem' }}
+                >
+                  {t.port}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="pt-3 border-top border-secondary border-opacity-25 px-2">
-          <div className="small text-white fw-semibold">{auth.username}</div>
-          <div className="text-secondary mb-2" style={{ fontSize: '0.75rem' }}>{auth.email}</div>
+          <div className="small fw-semibold">{auth.username}</div>
+          <div className="text-muted mb-2" style={{ fontSize: '0.75rem' }}>{auth.email}</div>
           <button className="btn btn-sm btn-outline-light w-100" onClick={handleLogout}>
             <i className="bi bi-box-arrow-right me-1"></i> Logout
           </button>
@@ -106,7 +90,7 @@ export default function App() {
           <div className="d-flex align-items-center gap-2">
             <i className={`bi ${currentTab.icon} text-primary fs-5`}></i>
             <h5 className="mb-0 fw-bold">{currentTab.label}</h5>
-            <span className="badge bg-light text-secondary border">:{currentTab.port}</span>
+            <span className="badge bg-light text-muted border">Port {currentTab.port}</span>
           </div>
           <div className="d-flex align-items-center gap-2">
             <a href="http://localhost:8080" target="_blank" rel="noreferrer" className="btn btn-sm btn-outline-secondary">
@@ -133,8 +117,6 @@ export default function App() {
           {activeTab === 'limit' && <LimitPanel onNotify={notify} />}
           {activeTab === 'disbursement' && <DisbursementPanel onNotify={notify} />}
           {activeTab === 'payment' && <PaymentPanel onNotify={notify} />}
-          {activeTab === 'redis-lab' && <RedisLabPanel onNotify={notify} />}
-          {activeTab === 'kafka-lab' && <KafkaLabPanel onNotify={notify} />}
         </main>
       </div>
     </div>

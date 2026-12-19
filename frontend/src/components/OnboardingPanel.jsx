@@ -41,6 +41,20 @@ export default function OnboardingPanel({ onNotify }) {
     }
   };
 
+  const handleBulkOnboard = async () => {
+    const start = performance.now();
+    try {
+      const res = await apiRequest(`${SERVICE_URLS.onboarding}/api/users/bulk?count=30`, {
+        method: 'POST'
+      });
+      const ms = Math.round(performance.now() - start);
+      onNotify('success', `[KAFKA BURST | ${ms} ms] ${res.message || 'Queued 30 corporate onboardings!'}`);
+      loadUsers();
+    } catch (err) {
+      onNotify('danger', `Bulk onboard failed: ${err.message}`);
+    }
+  };
+
   const totalSanctioned = users.reduce((sum, u) => sum + (u.sanctionedLimitCr || 0), 0);
 
   return (
@@ -122,6 +136,15 @@ export default function OnboardingPanel({ onNotify }) {
                   Save Corporate Borrower
                 </button>
               </form>
+              <hr />
+              <div className="small text-muted mb-2">Partner Bank Bulk Import (Kafka Lag Test)</div>
+              <button
+                type="button"
+                className="btn btn-outline-warning btn-sm w-100 fw-semibold"
+                onClick={handleBulkOnboard}
+              >
+                <i className="bi bi-lightning-fill me-1"></i>Bulk Onboard 30 Corporates
+              </button>
             </div>
           </div>
         </div>
