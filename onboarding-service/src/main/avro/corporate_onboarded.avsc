@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "CorporateOnboardedEvent",
+  "namespace": "com.corploan.avro",
+  "fields": [
+    {
+      "name": "corpId",
+      "type": "string"
+    },
+    {
+      "name": "companyName",
+      "type": "string"
+    },
+    {
+      "name": "sanctionedLimitCr",
+      "type": "long"
+    },
+    {
+      "name": "riskRating",
+      "type": "string"
+    },
+    {
+      "name": "panNumber",
+      "type": "string",
+      "default": "NA"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package com.example.onboarding_service.controller;
 
+import com.corploan.avro.CorporateOnboardedEvent;
+import com.example.onboarding_service.config.AvroProducerConfig;
 import com.example.onboarding_service.entity.CorporateBorrower;
 import com.example.onboarding_service.entity.OutboxEvent;
 import com.example.onboarding_service.repository.CorporateBorrowerRepository;
@@ -21,15 +23,17 @@ public class CorporateController {
 
     private final CorporateBorrowerRepository repository;
     private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, CorporateOnboardedEvent> avroKafkaTemplate;
     private final ObjectMapper objectMapper;
     private final OutboxEventRepository outboxRepository;
 
-    public CorporateController(CorporateBorrowerRepository repository, KafkaTemplate<String, String> kafkaTemplate, ObjectMapper objectMapper, OutboxEventRepository outboxRepository) {
+    public CorporateController(CorporateBorrowerRepository repository, KafkaTemplate<String, String> kafkaTemplate, ObjectMapper objectMapper, OutboxEventRepository outboxRepository, KafkaTemplate<String, CorporateOnboardedEvent> avroKafkaTemplate) {
 
         this.repository = repository;
         this.kafkaTemplate = kafkaTemplate;
         this.objectMapper = objectMapper;
         this.outboxRepository = outboxRepository;
+        this.avroKafkaTemplate = avroKafkaTemplate;
     }
 
     public record CreateCorporateRequest(String corpId, String companyName, String email, long sanctionedLimitCr) {
@@ -80,5 +84,22 @@ public class CorporateController {
             kafkaTemplate.send("corporate-onboarded", saved.getCorpId(), payload);
         }
         return Map.of("queued", count, "message", "Queued " + count + " corporate events to Kafka!");
+    }
+
+    @PostMapping("/avro-test")
+    public Map<String, Object> sendAvro(
+            @RequestParam String corpId,
+            @RequestParam String companyName,
+            @RequestParam long limitCr) {
+
+        CorporateOnboardedEvent event = CorporateOnboardedEvent.newBuilder()
+                .setCorpId(corpId)
+                .setCompanyName(companyName)
+                .setSanctionedLimitCr(limitCr)
+                .setRiskRating("LOW")
+                .build();
+
+        avroKafkaTemplate.send("corporate-onboarded-avro", corpId, event);
+        return Map.of("sent", corpId, "format", "AVRO_SPECIFIC_RECORD");
     }
 }

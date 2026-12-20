@@ -32,7 +32,7 @@ public class OnboardingEventConsumer {
                 record.key(), record.partition(), record.offset(), record.value());
 
         try {
-            Thread.sleep(1000); // Simulate 1s heavy KYC / DB work
+            Thread.sleep(6500); // Simulate 1s heavy KYC / DB work
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
